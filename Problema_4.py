@@ -4,14 +4,14 @@ Año_de_lanzamiento=[2019, 2019, 2026, 2026, 2004, 2007, 1998]                  
 Calificacion = [8.3, 8.2, 7.8, 6.7, 7.8, 8.1, 8.2]                                                                  #lista de calificaciones
 Genero=["Drama","Aventura","Terror","Terror","Romance","Comedia","Comedia Dramática"]                               #lista de generos
 
-for i in range (7):                                                                     #for i genera una fila por cada caracteristica(4) y 7 pq son 7 datos de cada caracteristica
+for i in range (7):                                                                     #Cada vuelta crea una fila por título; son 7 títulos con 4 datos cada uno
     Matriz.append([Nombres[i], Año_de_lanzamiento[i], Calificacion[i], Genero[i]])
 
 print("CATÁLOGO DE LA VIDEOTECA")
 print(f"{'Título':<25}{'Año':<8}{'Calificación':<15}{'Género':<18}")        #<25, <8, <15, <18  el numero indica el ancho de cada columna
-print("-" * 66)                                                      #66 guiones para separar los titulos de la informacion 70 segun la suma del ancho de cada columna 
+print("-" * 66)                                                      #66 guiones, la suma de los anchos: 25 + 8 + 15 + 18
 for fila in Matriz:
-    print(f"{fila[0]:<25}{fila[1]:<8}{fila[2]:<15}{fila[3]}")    #fila[0], fila[1], etc. indica cual columna se lee primero: nombres, año, calificacion, genero.
+    print(f"{fila[0]:<25}{fila[1]:<8}{fila[2]:<15}{fila[3]}")    #Recorre cada fila (título) de la matriz
 print()
 
 Umbral = float(input ("Ingrese la calificacion de critica de preferencia (1 a 10):"))     # float admite numeros decimales 
@@ -27,10 +27,10 @@ while Año_limite < 1960 or Año_limite > 2026:                                 
 def contar_pelis(Matriz, Umbral, Año_limite):               # def= funcion llamada para contar pelis usando la matriz, Umbral, Año_limite 
     contador = 0                                            # se establece un contador 
     for fila in Matriz:                                     # para la fila 
-        if fila[2] >= Umbral and fila[1] >= Año_limite:     # si los elementos de la fila 2 = calificacion es mayor a la calificacion definida(umbral) definido Y si los elementos de la fila 1 = años es mayor al año limite definido:      
+        if fila[2] >= Umbral and fila[1] >= Año_limite:     # Si la calificación (posición 2) es mayor o igual al umbral Y el año (posición 1) es mayor o igual al año límite      
             contador = contador + 1                         # si cumple con esos dos requisitos al contador se le suma una pelicula que cumpla
-    return contador                                         #  
+    return contador                                         # Devuelve el total de títulos que cumplieron ambos criterios 
 
-total = contar_pelis(Matriz, Umbral, Año_limite)
-print("Peliculas que cumplen ambos criterios:", total)
+total = contar_pelis(Matriz, Umbral, Año_limite)           # se establece el total contar_pelis(Matriz, Umbral, Año_limite)
+print("Peliculas que cumplen ambos criterios:", total)     # se observa el total
 
